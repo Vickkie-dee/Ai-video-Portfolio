@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+<title>AI Video Portfolio | Victory Idiake</title>
+<meta name="description" content="AI video portfolio of Victory Idiake: UGC-style ads, product showcases and podcast visuals, generated and finished into videos ready to post.">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#top"><em>@victory.mp4</em><span class="ai-badge">AI</span></a>
+    <div class="bar-right">
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch between light and dark theme">Theme</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="status"><i></i>Taking on AI video projects: ads, launches, campaigns</span>
+        <h1>Ideas in. <span class="grad-text">Finished AI video</span> out.</h1>
+        <p class="lede">I plan, generate and finish AI video for brands and creators: UGC-style ads, product showcases and podcast visuals, delivered in the formats each platform asks for.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#work">Watch the work</a>
+          <a class="btn btn-ghost" href="#contact">Start a project</a>
+        </div>
+        <div class="chips-static" aria-label="Formats and types of work">
+          <span>9:16</span><span>16:9</span><span>UGC ads</span><span>Product spots</span><span>Podcast visuals</span>
+        </div>
+        <p class="byline"><b>Victory Idiake</b> · AI video producer · Lagos, remote worldwide</p>
+      </div>
+
+      <div class="phone-wrap">
+        <div class="phone" role="region" aria-roledescription="carousel" aria-label="AI videos playing one after another">
+          <div class="screen">
+            <video id="hv" muted playsinline preload="metadata" poster="assets/thumbs/07.jpg"></video>
+            <div class="shade"></div>
+            <button class="snd" id="hv-snd" type="button" aria-pressed="false" aria-label="Turn sound on">
+              <svg id="snd-off" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zM16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg id="snd-on" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" hidden><path d="M4 9v6h4l5 4V5L8 9H4zM16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="meta"><small id="hv-kind">AI video</small><strong id="hv-title">AI UGC Video</strong></div>
+            <div class="dots" id="hv-dots" aria-label="Choose a video"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="work">
+    <div class="wrap">
+      <div class="block-head">
+        <div>
+          <p class="eyebrow">Work</p>
+          <h2>AI videos, start to finish.</h2>
+          <p class="lead">Tap any video to watch it with sound. Filter by type, or search for what you need.</p>
+        </div>
+      </div>
+
+      <div class="tools">
+        <form class="search-field" id="search-form" role="search" autocomplete="off">
+          <label class="sr" for="q">Search this portfolio</label>
+          <svg class="search-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="q" name="q" type="search" placeholder="e.g. UGC ad, jewelry, podcast" enterkeyhint="search">
+          <button class="search-clear" id="q-clear" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        </form>
+        <div class="filters" role="group" aria-label="Filter AI videos by category">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="chip" type="button" data-filter="ugc" aria-pressed="false">UGC</button>
+          <button class="chip" type="button" data-filter="product" aria-pressed="false">Product &amp; ads</button>
+          <button class="chip" type="button" data-filter="podcast" aria-pressed="false">Podcasts</button>
+        </div>
+      </div>
+
+      <!--
+        TO ADD A VIDEO: copy one <article class="card"> below, then change
+          data-cat   (ugc, product or podcast; more than one allowed, separated by a space)
+          data-q     (words people might search for)
+          data-clip  (path to the video in assets/clips/)
+          data-hero  (keep it to show the video in the home phone player; delete it to leave it out)
+          the thumbnail (assets/thumbs/), the title, the description and the "Vertical" / "16:9" label.
+        Nothing else needs changing: the filters, search and the home phone player read these cards.
+      -->
+      <div class="grid" id="grid">
+        <article class="card" data-cat="ugc" data-hero data-q="ai ugc video ai-generated ugc-style video content on-screen captions brand ads social vertical creator" data-clip="assets/clips/ai-ugc-video.mp4">
+          <div class="thumb">
+            <span class="tag tl">Vertical</span>
+            <div class="frame"><img src="assets/thumbs/07.jpg" alt="Woman in a white blazer smiling at a laptop in front of an orange panel, with the caption Your happiest" width="366" height="650" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></div>
+          </div>
+          <div class="card-body">
+            <h3><a href="assets/clips/ai-ugc-video.mp4" target="_blank" rel="noopener">AI UGC Video</a></h3>
+            <p>AI-generated UGC-style video content, with on-screen captions, made for brand ads and social.</p>
+            <span class="kind">UGC</span>
+          </div>
+        </article>
+
+        <article class="card" data-cat="ugc" data-hero data-q="ai ugc samsung vs iphone creator review comparison 16:9 landscape" data-clip="assets/clips/ai-ugc-samsung-vs-iphone.mp4">
+          <div class="thumb">
+            <span class="tag tl">16:9</span>
+            <div class="frame"><img src="assets/thumbs/08.jpg" alt="Woman in a white t-shirt standing in a cafe and looking at the camera" width="640" height="362" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></div>
+          </div>
+          <div class="card-body">
+            <h3><a href="assets/clips/ai-ugc-samsung-vs-iphone.mp4" target="_blank" rel="noopener">AI UGC: Samsung vs iPhone</a></h3>
+            <p>An AI-generated UGC-style video that compares Samsung and iPhone, made in the style of a creator review.</p>
+            <span class="kind">UGC</span>
+          </div>
+        </article>
+
+        <article class="card" data-cat="product" data-hero data-q="ai jewelry showcase product video gold rings necklace earrings cuff vertical ads advert" data-clip="assets/clips/ai-jewelry-showcase.mp4">
+          <div class="thumb">
+            <span class="tag tl">Vertical</span>
+            <div class="frame"><img src="assets/thumbs/09.jpg" alt="Woman between white curtains wearing gold rings, a necklace, earrings and a cuff bracelet" width="366" height="650" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></div>
+          </div>
+          <div class="card-body">
+            <h3><a href="assets/clips/ai-jewelry-showcase.mp4" target="_blank" rel="noopener">AI Jewelry Showcase</a></h3>
+            <p>An AI-generated product video that shows off a gold jewelry set: rings, a necklace, earrings and a cuff.</p>
+            <span class="kind">Product &amp; ads</span>
+          </div>
+        </article>
+
+        <article class="card" data-cat="podcast" data-hero data-q="heart to heart ai podcast video host studio name tag vertical" data-clip="assets/clips/ai-podcast-heart-to-heart.mp4">
+          <div class="thumb">
+            <span class="tag tl">Vertical</span>
+            <div class="frame"><img src="assets/thumbs/11.jpg" alt="Host with headphones at a studio microphone, with a Heart to Heart Podcast name tag" width="366" height="650" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></div>
+          </div>
+          <div class="card-body">
+            <h3><a href="assets/clips/ai-podcast-heart-to-heart.mp4" target="_blank" rel="noopener">Heart to Heart: AI Podcast Video</a></h3>
+            <p>An AI-generated podcast video with a host, a studio setting and a branded name tag.</p>
+            <span class="kind">Podcast</span>
+          </div>
+        </article>
+
+        <article class="card" data-cat="podcast" data-hero data-q="ai podcast video the 99% quit here bold on-screen text captions high-rise apartment vertical" data-clip="assets/clips/ai-podcast-99-quit.mp4">
+          <div class="thumb">
+            <span class="tag tl">Vertical</span>
+            <div class="frame"><img src="assets/thumbs/12.jpg" alt="Man at a laptop in a high-rise apartment, with the caption The 99% quit here" width="366" height="650" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></div>
+          </div>
+          <div class="card-body">
+            <h3><a href="assets/clips/ai-podcast-99-quit.mp4" target="_blank" rel="noopener">AI Podcast Video: The 99% Quit Here</a></h3>
+            <p>An AI-generated podcast-style video with bold on-screen text and captions, set in a high-rise apartment.</p>
+            <span class="kind">Podcast</span>
+          </div>
+        </article>
+
+        <p class="empty" id="empty" hidden><span id="empty-text">Projects in this category are coming soon.</span> <a href="#contact">Send me a message</a></p>
+      </div>
+      <div class="more" hidden>
+        <button class="btn btn-ghost" id="more" type="button">See more</button>
+        <button class="btn btn-ghost" id="less" type="button" hidden>Show less</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="services">
+    <div class="wrap">
+      <div class="block-head">
+        <div>
+          <p class="eyebrow">Services</p>
+          <h2>What I make with AI</h2>
+        </div>
+      </div>
+      <div class="services">
+        <div class="service">
+          <span class="num">01</span>
+          <h3>UGC-style ads</h3>
+          <p>Creator-style videos for products and brands, without the shoot.</p>
+          <ul><li>Vertical ads for Reels, TikTok and Shorts</li><li>Review and comparison formats</li><li>Captions and on-screen text</li></ul>
+        </div>
+        <div class="service">
+          <span class="num">02</span>
+          <h3>Product showcases</h3>
+          <p>Clean product visuals for launches, shops and campaigns.</p>
+          <ul><li>Jewelry, fashion and lifestyle products</li><li>Vertical and landscape cuts</li><li>Music and sound added in the edit</li></ul>
+        </div>
+        <div class="service">
+          <span class="num">03</span>
+          <h3>Podcast visuals</h3>
+          <p>Hosts, studios and branded looks for shows that need video.</p>
+          <ul><li>AI host and studio scenes</li><li>Branded name tags and captions</li><li>Short clips for social</li></ul>
+        </div>
+        <div class="service">
+          <span class="num">04</span>
+          <h3>Concept &amp; promo videos</h3>
+          <p>A short, finished video built from an idea or a script.</p>
+          <ul><li>Script and shot planning</li><li>Mixed AI and real footage</li><li>Delivery in every size you need</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="process">
+    <div class="wrap">
+      <div class="block-head">
+        <div>
+          <p class="eyebrow">Process</p>
+          <h2>From idea to finished video</h2>
+        </div>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="node" aria-hidden="true">1</span>
+          <span class="n">Brief</span>
+          <h3>Share the idea</h3>
+          <p>Tell me the product, the platform, the look you want and the deadline. I confirm the plan before I start.</p>
+          <span class="out">Result: Plan confirmed</span>
+        </li>
+        <li class="step">
+          <span class="node" aria-hidden="true">2</span>
+          <span class="n">Concept</span>
+          <h3>Script and shots</h3>
+          <p>I write the script and plan the shots, so you can approve the direction before anything is generated.</p>
+          <span class="out">Result: Approved concept</span>
+        </li>
+        <li class="step">
+          <span class="node" aria-hidden="true">3</span>
+          <span class="n">Generate</span>
+          <h3>Make and refine</h3>
+          <p>I generate the shots, pick the best takes and re-run what does not work until the look is consistent.</p>
+          <span class="out">Result: Selected shots</span>
+        </li>
+        <li class="step">
+          <span class="node" aria-hidden="true">4</span>
+          <span class="n">Finish</span>
+          <h3>Edit and deliver</h3>
+          <p>Cut, captions, sound and export in the sizes you need. You leave notes and I update it until it is right.</p>
+          <span class="out">Result: Final files</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap">
+      <div class="block-head">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2>Let’s make your video</h2>
+          <p class="lead">Tell me what you’re making and I’ll reply with the right approach, a timeline and the next step.</p>
+        </div>
+      </div>
+      <div class="bk-grid">
+        <div class="bk-card">
+          <h3>Get in touch</h3>
+          <p class="bk-line"><span>Email</span> <a href="mailto:idiakevictory909@gmail.com">idiakevictory909@gmail.com</a></p>
+          <p class="bk-line"><span>LinkedIn</span> <a href="https://www.linkedin.com/in/victory-idiake-581758333" target="_blank" rel="noopener">Victory Idiake ↗</a></p>
+          <p class="bk-line"><span>Based in</span> Lagos, Nigeria (remote worldwide)</p>
+        </div>
+        <form class="bk-card bk-form" id="brief-form" novalidate>
+          <label class="bf-field"><span class="sr">Your name</span><input type="text" name="name" placeholder="Your name" autocomplete="name" required></label>
+          <label class="bf-field"><span class="sr">Email address</span><input type="email" name="email" placeholder="Email address" autocomplete="email" required></label>
+          <label class="bf-field"><span class="sr">Project details</span><textarea name="concept" rows="4" placeholder="Project details" required></textarea></label>
+          <p class="bf-msg" id="bf-msg" role="status" aria-live="polite"></p>
+          <button class="bk-send" type="submit">Send inquiry</button>
+        </form>
+        <div class="bk-card">
+          <h3>Availability</h3>
+          <p>Currently accepting select AI video projects for brands, creators and launches.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Victory Idiake · AI video</span>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<dialog class="vm" id="vm" aria-labelledby="vm-title">
+  <div class="vm-box">
+    <div class="vm-head">
+      <h3 id="vm-title"></h3>
+      <button class="vm-close" id="vm-close" type="button" aria-label="Close video"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="vm-stage" id="vm-stage"></div>
+  </div>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
