@@ -18,96 +18,101 @@
     labelTheme();
   });
 
-  /* Work grid: category chips, search, and a See more button that opens two more rows per click */
-  var chips = document.querySelectorAll('.chip');
-  var grid = document.getElementById('grid');
-  var cards = grid.querySelectorAll('.card');
-  var empty = document.getElementById('empty');
-  var emptyText = document.getElementById('empty-text');
-  var more = document.getElementById('more');
-  var less = document.getElementById('less');
-  var qIn = document.getElementById('q');
-  var qClear = document.getElementById('q-clear');
-  var form = document.getElementById('search-form');
-  var filter = 'all', rows = 2, lastCols = 0, query = '';
-  function colCount() {
-    var n = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
-    return n > 0 ? n : 1;
-  }
-  function render(animate) {
-    var terms = query.toLowerCase().split(/\s+/).filter(Boolean);
-    var limit = terms.length ? Infinity : colCount() * rows, matched = 0;
-    lastCols = colCount();
-    cards.forEach(function (card) {
-      var catOk = filter === 'all' || card.getAttribute('data-cat').split(' ').indexOf(filter) > -1;
-      var hay = (card.getAttribute('data-q') + ' ' + card.textContent).toLowerCase();
-      var qOk = terms.every(function (t) { return hay.indexOf(t) > -1; });
-      var show = false;
-      if (catOk && qOk) { matched++; show = matched <= limit; }
-      var wasHidden = card.hidden;
-      card.hidden = !show;
-      card.classList.toggle('reveal', !!(animate && show && wasHidden));
-    });
-    empty.hidden = matched > 0;
-    if (matched === 0) {
-      emptyText.textContent = terms.length
-        ? 'Nothing matches “' + query.trim() + '” here. Try another word, or send me a message and I’ll show you something close.'
-        : 'Projects in this category are coming soon. Pick another category or get in touch to see more.';
-    }
-    more.hidden = matched <= limit;
-    less.hidden = rows <= 2 || terms.length > 0;
-    more.parentNode.hidden = more.hidden && less.hidden;
-    qClear.hidden = !qIn.value;
-  }
-  chips.forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      filter = chip.getAttribute('data-filter');
-      rows = 2;
-      chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
-      render(false);
-    });
-  });
-  qIn.addEventListener('input', function () { query = qIn.value; rows = 2; render(false); });
-  qClear.addEventListener('click', function () { qIn.value = ''; query = ''; render(false); qIn.focus(); });
-  form.addEventListener('submit', function (e) { e.preventDefault(); });
-  more.addEventListener('click', function () { rows += 2; render(true); });
-  less.addEventListener('click', function () {
-    rows = Math.max(2, rows - 2);
-    render(false);
-    (more.hidden ? less : more).scrollIntoView({ block: 'nearest' });
-  });
-  window.addEventListener('resize', function () { if (colCount() !== lastCols) render(false); });
-  render(false);
+  /* Work: featured player with a playlist. Videos play one after another; filters narrow the list. */
+  var items = Array.prototype.slice.call(document.querySelectorAll('.pl-item'));
+  var pv = document.getElementById('pl-video');
+  if (pv && items.length) {
+    var pBg = document.getElementById('pl-bg'), pTitle = document.getElementById('pl-title');
+    var pKind = document.getElementById('pl-kind'), pN = document.getElementById('pl-n');
+    var pProg = document.getElementById('pl-prog'), list = document.getElementById('pl-list');
+    var pSound = document.getElementById('pl-sound'), pPlay = document.getElementById('pl-play');
+    var player = document.getElementById('player');
+    var chips = document.querySelectorAll('.chip');
+    var shown = items.slice(), cur = 0, wantSound = false, userPaused = false, filter = 'all';
 
-  /* Pop-up player: a card plays its video here, with sound */
-  var dlg = document.getElementById('vm');
-  var stage = document.getElementById('vm-stage');
-  var vmTitle = document.getElementById('vm-title');
-  function clearStage() { stage.textContent = ''; }
-  if (dlg && typeof dlg.showModal === 'function') {
-    grid.addEventListener('click', function (e) {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-      var a = e.target.closest('h3 a');
-      if (!a) return;
-      var card = a.closest('.card');
-      var clip = card && card.getAttribute('data-clip');
-      if (!clip || card.hidden) return;
-      e.preventDefault();
-      clearStage();
-      vmTitle.textContent = a.textContent.trim();
-      var v = document.createElement('video');
-      v.controls = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', '');
-      v.src = clip;
-      v.setAttribute('aria-label', vmTitle.textContent);
-      stage.appendChild(v);
-      var img = card.querySelector('.frame img');
-      var tall = img && +img.getAttribute('width') < +img.getAttribute('height');
-      dlg.classList.toggle('tall', !!tall);
-      dlg.showModal();
+    function icons() {
+      document.getElementById('pl-sound-on').hidden = !wantSound;
+      document.getElementById('pl-sound-off').hidden = wantSound;
+      pSound.setAttribute('aria-pressed', wantSound ? 'true' : 'false');
+      pSound.setAttribute('aria-label', wantSound ? 'Turn sound off' : 'Turn sound on');
+      document.getElementById('pl-pause-ic').hidden = userPaused;
+      document.getElementById('pl-play-ic').hidden = !userPaused;
+      pPlay.setAttribute('aria-label', userPaused ? 'Play' : 'Pause');
+    }
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function tryPlay() { var p = pv.play(); if (p && p.catch) p.catch(function () {}); }
+    function load(i, play) {
+      if (!shown.length) return;
+      cur = (i + shown.length) % shown.length;
+      var it = shown[cur];
+      pv.src = it.getAttribute('data-clip');
+      pv.poster = it.getAttribute('data-thumb');
+      pv.muted = !wantSound;
+      pBg.src = it.getAttribute('data-thumb');
+      pTitle.textContent = it.getAttribute('data-title');
+      pKind.innerHTML = it.getAttribute('data-kind');
+      pN.textContent = pad(cur + 1) + ' / ' + pad(shown.length);
+      pProg.style.width = '0';
+      items.forEach(function (x) { x.removeAttribute('aria-current'); });
+      it.setAttribute('aria-current', 'true');
+      /* scroll the playlist to the active item without moving the page */
+      if (list.scrollHeight > list.clientHeight + 2) {
+        list.scrollTop = it.parentNode.offsetTop - 4;
+      } else if (list.scrollWidth > list.clientWidth + 2) {
+        list.scrollLeft = it.parentNode.offsetLeft - 4;
+      }
+      if (play && !userPaused) tryPlay();
+    }
+    function applyFilter() {
+      shown = items.filter(function (it) {
+        var ok = filter === 'all' || it.getAttribute('data-cat').split(' ').indexOf(filter) > -1;
+        it.parentNode.hidden = !ok;
+        return ok;
+      });
+      if (shown.length) load(0, true);
+      else { pv.removeAttribute('src'); pTitle.textContent = 'Nothing here yet'; pN.textContent = '00 / 00'; pKind.textContent = ''; }
+    }
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        filter = chip.getAttribute('data-filter');
+        chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+        applyFilter();
+      });
     });
-    document.getElementById('vm-close').addEventListener('click', function () { dlg.close(); });
-    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
-    dlg.addEventListener('close', clearStage);
+    items.forEach(function (it) {
+      it.addEventListener('click', function () {
+        var i = shown.indexOf(it);
+        if (i < 0) return;
+        userPaused = false; icons();
+        load(i, true);
+      });
+    });
+    document.getElementById('pl-next').addEventListener('click', function () { load(cur + 1, true); });
+    document.getElementById('pl-prev').addEventListener('click', function () { load(cur - 1, true); });
+    pSound.addEventListener('click', function () {
+      wantSound = !wantSound; pv.muted = !wantSound; icons();
+      if (pv.paused && !userPaused) tryPlay();
+    });
+    pPlay.addEventListener('click', function () {
+      userPaused = !userPaused; icons();
+      if (userPaused) pv.pause(); else tryPlay();
+    });
+    pv.addEventListener('timeupdate', function () {
+      if (pv.duration) pProg.style.width = Math.min(100, (pv.currentTime / pv.duration) * 100) + '%';
+    });
+    pv.addEventListener('ended', function () { load(cur + 1, true); });
+    pv.addEventListener('error', function () { if (shown.length > 1 && pv.getAttribute('src')) setTimeout(function () { load(cur + 1, true); }, 800); });
+    /* Only play while the player is on screen */
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { if (!userPaused && pv.getAttribute('src')) tryPlay(); }
+          else pv.pause();
+        });
+      }, { threshold: 0.25 }).observe(player);
+    }
+    icons();
+    applyFilter();
   }
 
   /* Hero background video: a wide version on computers, a vertical version on phones, with a pause button */

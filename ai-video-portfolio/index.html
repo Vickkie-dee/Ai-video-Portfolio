@@ -49,136 +49,63 @@
         <div>
           <p class="eyebrow">Work</p>
           <h2>AI videos, start to finish.</h2>
-          <p class="lead">Tap any video to watch it with sound. Filter by type, or search for what you need.</p>
+          <p class="lead">The videos play one after another. Turn the sound on, skip ahead, or pick any video from the list.</p>
         </div>
       </div>
 
-      <div class="tools">
-        <form class="search-field" id="search-form" role="search" autocomplete="off">
-          <label class="sr" for="q">Search this portfolio</label>
-          <svg class="search-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <input id="q" name="q" type="search" placeholder="e.g. UGC ad, jewelry, podcast" enterkeyhint="search">
-          <button class="search-clear" id="q-clear" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-        </form>
-        <div class="filters" role="group" aria-label="Filter AI videos by category">
-          <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
-          <button class="chip" type="button" data-filter="ugc" aria-pressed="false">UGC</button>
-          <button class="chip" type="button" data-filter="product" aria-pressed="false">Product &amp; ads</button>
-          <button class="chip" type="button" data-filter="podcast" aria-pressed="false">Podcasts</button>
+      <div class="filters" role="group" aria-label="Filter AI videos by category">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-filter="ugc" aria-pressed="false">UGC</button>
+        <button class="chip" type="button" data-filter="product" aria-pressed="false">Product &amp; ads</button>
+        <button class="chip" type="button" data-filter="podcast" aria-pressed="false">Podcasts</button>
+      </div>
+
+      <div class="showcase">
+        <div class="player" id="player" role="region" aria-roledescription="carousel" aria-label="AI videos playing one after another">
+          <img class="pl-bg" id="pl-bg" alt="" aria-hidden="true">
+          <video class="pl-video" id="pl-video" playsinline preload="metadata" muted></video>
+          <div class="pl-shade"></div>
+          <button class="pl-btn prev" id="pl-prev" type="button" aria-label="Previous video"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="pl-btn next" id="pl-next" type="button" aria-label="Next video"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="pl-tools">
+            <button class="pl-btn" id="pl-sound" type="button" aria-pressed="false" aria-label="Turn sound on">
+              <svg id="pl-sound-off" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zM16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg id="pl-sound-on" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" hidden><path d="M4 9v6h4l5 4V5L8 9H4zM16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="pl-btn" id="pl-play" type="button" aria-label="Pause">
+              <svg id="pl-pause-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+              <svg id="pl-play-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" hidden><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+            </button>
+          </div>
+          <div class="pl-meta">
+            <div class="pl-pills"><span class="pill n" id="pl-n">01 / 08</span><span class="pill">AI video</span><span class="pill" id="pl-kind">Product &amp; ads</span></div>
+            <h3 class="pl-title" id="pl-title">Loading</h3>
+          </div>
+          <div class="pl-bar" aria-hidden="true"><i id="pl-prog"></i></div>
         </div>
-      </div>
 
-      <!--
-        TO ADD A VIDEO: copy one <article class="card"> below, then change
-          data-cat   (ugc, product or podcast; more than one allowed, separated by a space)
-          data-q     (words people might search for)
-          data-clip  (path to the video in assets/clips/)
-           (keep it to show the video in the home phone player; delete it to leave it out)
-          the thumbnail (assets/thumbs/), the title, the description and the "Vertical" / "16:9" label.
-        Nothing else needs changing: the filters, search and the home phone player read these cards.
-      -->
-      <div class="grid" id="grid">
-        <article class="card" data-cat="ugc" data-q="ai ugc video ai-generated ugc-style video content on-screen captions brand ads social vertical creator" data-clip="assets/clips/ai-ugc-video.mp4">
-          <div class="thumb">
-            <span class="tag tl">Vertical</span>
-            <div class="frame"><img src="assets/thumbs/07.jpg" alt="Woman in a white blazer smiling at a laptop in front of an orange panel, with the caption Your happiest" width="366" height="650" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></div>
-          </div>
-          <div class="card-body">
-            <h3><a href="assets/clips/ai-ugc-video.mp4" target="_blank" rel="noopener">AI UGC Video</a></h3>
-            <p>AI-generated UGC-style video content, with on-screen captions, made for brand ads and social.</p>
-            <span class="kind">UGC</span>
-          </div>
-        </article>
-
-        <article class="card" data-cat="ugc" data-q="ai ugc samsung vs iphone creator review comparison 16:9 landscape" data-clip="assets/clips/ai-ugc-samsung-vs-iphone.mp4">
-          <div class="thumb">
-            <span class="tag tl">16:9</span>
-            <div class="frame"><img src="assets/thumbs/08.jpg" alt="Woman in a white t-shirt standing in a cafe and looking at the camera" width="640" height="362" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></div>
-          </div>
-          <div class="card-body">
-            <h3><a href="assets/clips/ai-ugc-samsung-vs-iphone.mp4" target="_blank" rel="noopener">AI UGC: Samsung vs iPhone</a></h3>
-            <p>An AI-generated UGC-style video that compares Samsung and iPhone, made in the style of a creator review.</p>
-            <span class="kind">UGC</span>
-          </div>
-        </article>
-
-        <article class="card" data-cat="product" data-q="ai jewelry showcase product video gold rings necklace earrings cuff vertical ads advert" data-clip="assets/clips/ai-jewelry-showcase.mp4">
-          <div class="thumb">
-            <span class="tag tl">Vertical</span>
-            <div class="frame"><img src="assets/thumbs/09.jpg" alt="Woman between white curtains wearing gold rings, a necklace, earrings and a cuff bracelet" width="366" height="650" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></div>
-          </div>
-          <div class="card-body">
-            <h3><a href="assets/clips/ai-jewelry-showcase.mp4" target="_blank" rel="noopener">AI Jewelry Showcase</a></h3>
-            <p>An AI-generated product video that shows off a gold jewelry set: rings, a necklace, earrings and a cuff.</p>
-            <span class="kind">Product &amp; ads</span>
-          </div>
-        </article>
-
-        <article class="card" data-cat="podcast" data-q="heart to heart ai podcast video host studio name tag vertical" data-clip="assets/clips/ai-podcast-heart-to-heart.mp4">
-          <div class="thumb">
-            <span class="tag tl">Vertical</span>
-            <div class="frame"><img src="assets/thumbs/11.jpg" alt="Host with headphones at a studio microphone, with a Heart to Heart Podcast name tag" width="366" height="650" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></div>
-          </div>
-          <div class="card-body">
-            <h3><a href="assets/clips/ai-podcast-heart-to-heart.mp4" target="_blank" rel="noopener">Heart to Heart: AI Podcast Video</a></h3>
-            <p>An AI-generated podcast video with a host, a studio setting and a branded name tag.</p>
-            <span class="kind">Podcast</span>
-          </div>
-        </article>
-
-        <article class="card" data-cat="podcast" data-q="ai podcast video the 99% quit here bold on-screen text captions high-rise apartment vertical" data-clip="assets/clips/ai-podcast-99-quit.mp4">
-          <div class="thumb">
-            <span class="tag tl">Vertical</span>
-            <div class="frame"><img src="assets/thumbs/12.jpg" alt="Man at a laptop in a high-rise apartment, with the caption The 99% quit here" width="366" height="650" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></div>
-          </div>
-          <div class="card-body">
-            <h3><a href="assets/clips/ai-podcast-99-quit.mp4" target="_blank" rel="noopener">AI Podcast Video: The 99% Quit Here</a></h3>
-            <p>An AI-generated podcast-style video with bold on-screen text and captions, set in a high-rise apartment.</p>
-            <span class="kind">Podcast</span>
-          </div>
-        </article>
-
-        <article class="card" data-cat="product" data-q="quirk vintage bag ad ai product video striped handbag boutique los angeles fashion vertical ads advert" data-clip="assets/clips/ai-quirk-vintage-bag-ad.mp4">
-          <div class="thumb">
-            <span class="tag tl">Vertical</span>
-            <div class="frame"><img src="assets/thumbs/13.jpg" alt="Woman winking over her shoulder while carrying a vintage striped handbag, with the caption Wear the story" width="366" height="650" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></div>
-          </div>
-          <div class="card-body">
-            <h3><a href="assets/clips/ai-quirk-vintage-bag-ad.mp4" target="_blank" rel="noopener">Quirk: Vintage Bag Ad</a></h3>
-            <p>An AI-generated ad for a vintage handbag, edited with captions and sound, from the boutique display to a street scene in warm golden light.</p>
-            <span class="kind">Product &amp; ads</span>
-          </div>
-        </article>
-
-        <article class="card" data-cat="product" data-q="kimberfire diamond ring ad ai product video jewelry jeweler engagement ring vertical ads advert" data-clip="assets/clips/ai-kimberfire-diamond-ring-ad.mp4">
-          <div class="thumb">
-            <span class="tag tl">Vertical</span>
-            <div class="frame"><img src="assets/thumbs/14.jpg" alt="Diamond solitaire ring on dark velvet, with the caption cut for forever" width="366" height="650" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></div>
-          </div>
-          <div class="card-body">
-            <h3><a href="assets/clips/ai-kimberfire-diamond-ring-ad.mp4" target="_blank" rel="noopener">Kimberfire: Diamond Ring Ad</a></h3>
-            <p>An AI-generated jewelry ad, edited with captions and sound, that shows a diamond ring up close and on a hand.</p>
-            <span class="kind">Product &amp; ads</span>
-          </div>
-        </article>
-
-        <article class="card" data-cat="product" data-q="la fashion boutique ad ai product video red dress evening wear los angeles palm trees vertical ads advert" data-clip="assets/clips/ai-la-fashion-boutique-ad.mp4">
-          <div class="thumb">
-            <span class="tag tl">Vertical</span>
-            <div class="frame"><img src="assets/thumbs/15.jpg" alt="Three women in evening dresses standing in the doorway of a boutique" width="366" height="650" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></div>
-          </div>
-          <div class="card-body">
-            <h3><a href="assets/clips/ai-la-fashion-boutique-ad.mp4" target="_blank" rel="noopener">LA: Fashion Boutique Ad</a></h3>
-            <p>An AI-generated fashion ad set in Los Angeles, with evening dresses, palm trees and a boutique doorway.</p>
-            <span class="kind">Product &amp; ads</span>
-          </div>
-        </article>
-
-        <p class="empty" id="empty" hidden><span id="empty-text">Projects in this category are coming soon.</span> <a href="#contact">Send me a message</a></p>
-      </div>
-      <div class="more" hidden>
-        <button class="btn btn-ghost" id="more" type="button">See more</button>
-        <button class="btn btn-ghost" id="less" type="button" hidden>Show less</button>
+        <!--
+          TO ADD A VIDEO: copy one <li> below and change
+            data-clip   path to the video in assets/clips/
+            data-cat    ugc, product or podcast (the filter buttons use this)
+            data-title  the title shown on the player and in the list
+            data-kind   the label shown next to "AI video"
+            data-thumb  the thumbnail in assets/thumbs/ (also repeat it in the img src)
+            data-ar     vertical or wide
+          The list is in play order, so the first item plays first. Put new videos where you want them.
+        -->
+        <div class="pl-side">
+          <ul class="pl-list" id="pl-list">
+            <li><button class="pl-item" type="button" data-clip="assets/clips/ai-quirk-vintage-bag-ad.mp4" data-cat="product" data-title="Quirk: Vintage Bag Ad" data-kind="Product &amp; ads" data-thumb="assets/thumbs/13.jpg" data-ar="vertical"><img src="assets/thumbs/13.jpg" alt="Woman winking over her shoulder while carrying a vintage striped handbag" width="366" height="650" loading="lazy"><span class="pl-name">Quirk: Vintage Bag Ad</span></button></li>
+            <li><button class="pl-item" type="button" data-clip="assets/clips/ai-kimberfire-diamond-ring-ad.mp4" data-cat="product" data-title="Kimberfire: Diamond Ring Ad" data-kind="Product &amp; ads" data-thumb="assets/thumbs/14.jpg" data-ar="vertical"><img src="assets/thumbs/14.jpg" alt="Diamond solitaire ring on dark velvet" width="366" height="650" loading="lazy"><span class="pl-name">Kimberfire: Diamond Ring Ad</span></button></li>
+            <li><button class="pl-item" type="button" data-clip="assets/clips/ai-la-fashion-boutique-ad.mp4" data-cat="product" data-title="LA: Fashion Boutique Ad" data-kind="Product &amp; ads" data-thumb="assets/thumbs/15.jpg" data-ar="vertical"><img src="assets/thumbs/15.jpg" alt="Three women in evening dresses standing in the doorway of a boutique" width="366" height="650" loading="lazy"><span class="pl-name">LA: Fashion Boutique Ad</span></button></li>
+            <li><button class="pl-item" type="button" data-clip="assets/clips/ai-ugc-video.mp4" data-cat="ugc" data-title="AI UGC Video" data-kind="UGC" data-thumb="assets/thumbs/07.jpg" data-ar="vertical"><img src="assets/thumbs/07.jpg" alt="Woman in a white blazer smiling at a laptop in front of an orange panel" width="366" height="650" loading="lazy"><span class="pl-name">AI UGC Video</span></button></li>
+            <li><button class="pl-item" type="button" data-clip="assets/clips/ai-ugc-samsung-vs-iphone.mp4" data-cat="ugc" data-title="AI UGC: Samsung vs iPhone" data-kind="UGC" data-thumb="assets/thumbs/08.jpg" data-ar="wide"><img src="assets/thumbs/08.jpg" alt="Woman in a white t-shirt standing in a cafe" width="366" height="650" loading="lazy"><span class="pl-name">AI UGC: Samsung vs iPhone</span></button></li>
+            <li><button class="pl-item" type="button" data-clip="assets/clips/ai-jewelry-showcase.mp4" data-cat="product" data-title="AI Jewelry Showcase" data-kind="Product &amp; ads" data-thumb="assets/thumbs/09.jpg" data-ar="vertical"><img src="assets/thumbs/09.jpg" alt="Woman between white curtains wearing gold rings, a necklace, earrings and a cuff" width="366" height="650" loading="lazy"><span class="pl-name">AI Jewelry Showcase</span></button></li>
+            <li><button class="pl-item" type="button" data-clip="assets/clips/ai-podcast-heart-to-heart.mp4" data-cat="podcast" data-title="Heart to Heart: AI Podcast Video" data-kind="Podcast" data-thumb="assets/thumbs/11.jpg" data-ar="vertical"><img src="assets/thumbs/11.jpg" alt="Host with headphones at a studio microphone" width="366" height="650" loading="lazy"><span class="pl-name">Heart to Heart: AI Podcast Video</span></button></li>
+            <li><button class="pl-item" type="button" data-clip="assets/clips/ai-podcast-99-quit.mp4" data-cat="podcast" data-title="AI Podcast Video: The 99% Quit Here" data-kind="Podcast" data-thumb="assets/thumbs/12.jpg" data-ar="vertical"><img src="assets/thumbs/12.jpg" alt="Man at a laptop in a high-rise apartment" width="366" height="650" loading="lazy"><span class="pl-name">AI Podcast Video: The 99% Quit Here</span></button></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -300,15 +227,6 @@
   </div>
 </footer>
 
-<dialog class="vm" id="vm" aria-labelledby="vm-title">
-  <div class="vm-box">
-    <div class="vm-head">
-      <h3 id="vm-title"></h3>
-      <button class="vm-close" id="vm-close" type="button" aria-label="Close video"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-    </div>
-    <div class="vm-stage" id="vm-stage"></div>
-  </div>
-</dialog>
 
 <script src="script.js"></script>
 </body>

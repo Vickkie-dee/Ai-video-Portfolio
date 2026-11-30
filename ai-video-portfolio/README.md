@@ -11,7 +11,7 @@ Standalone portfolio site for @victory.mp4 (AI video). Plain HTML, CSS and a lit
 
 - `index.html`: the whole site (hero, work, services, process, contact)
 - `styles.css`: all styling, with a dark theme by default and a light theme toggle
-- `script.js`: hero background video, filters, search, pop-up player, theme toggle and the contact form
+- `script.js`: hero background video, the featured player and playlist, filters, theme toggle and the contact form
 - `assets/clips/`: the videos
 - `assets/thumbs/`: the video thumbnails
 
@@ -19,14 +19,14 @@ Standalone portfolio site for @victory.mp4 (AI video). Plain HTML, CSS and a lit
 
 1. Compress the video (about 720p, a few MB) and put it in `assets/clips/`.
 2. Save a thumbnail image (JPG) in `assets/thumbs/`. A frame from the video works.
-3. In `index.html`, copy one `<article class="card">` block inside the `grid` and change:
-   - `data-cat`: `ugc`, `product` or `podcast` (you can use more than one, separated by a space)
-   - `data-q`: words people might search for
+3. In `index.html`, find the playlist (`<ul class="pl-list">`), copy one `<li>` block and change:
    - `data-clip`: the path to the video, for example `assets/clips/my-video.mp4`
-   - the thumbnail path, title, description, and the `Vertical` or `16:9` label
-4. Filters, search and the pop-up player pick it up automatically.
-
-New card width and height: the pop-up player chooses a tall or wide shape from the thumbnail's `width` and `height` attributes, so keep those matching the real thumbnail.
+   - `data-cat`: `ugc`, `product` or `podcast` (the filter buttons use this)
+   - `data-title`: the title shown on the player and in the list (also repeat it in the `<span class="pl-name">`)
+   - `data-kind`: the label shown next to "AI video"
+   - `data-thumb` and the `<img src>`: the thumbnail path
+   - `data-ar`: `vertical` or `wide`
+4. The playlist plays in the order it is written, so put the new video where you want it. The first item plays first.
 
 ## Change the hero background video
 
@@ -38,7 +38,7 @@ Add a button in the `filters` group in `index.html` with a new `data-filter` val
 
 ## Notes
 
-- Videos in the pop-up player play from this site, so keep files small. Large files slow the page down and GitHub warns above 50 MB per file.
+- Videos play from this site, so keep files small. Large files slow the page down and GitHub warns above 50 MB per file.
 - The "Send inquiry" form opens the visitor's email app with the message filled in. It does not send by itself.
 - The email and LinkedIn written in `index.html` are public once the site is online.
 - The brand name in the header (`@victory.mp4` with an AI badge) is in `index.html` near the top, if you want a separate name for the AI side.
