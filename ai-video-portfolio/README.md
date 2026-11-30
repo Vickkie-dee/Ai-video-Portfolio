@@ -11,7 +11,7 @@ Standalone portfolio site for @victory.mp4 (AI video). Plain HTML, CSS and a lit
 
 - `index.html`: the whole site (hero, work, services, process, contact)
 - `styles.css`: all styling, with a dark theme by default and a light theme toggle
-- `script.js`: filters, search, pop-up player, home phone player, theme toggle and the contact form
+- `script.js`: hero background video, filters, search, pop-up player, theme toggle and the contact form
 - `assets/clips/`: the videos
 - `assets/thumbs/`: the video thumbnails
 
@@ -23,11 +23,14 @@ Standalone portfolio site for @victory.mp4 (AI video). Plain HTML, CSS and a lit
    - `data-cat`: `ugc`, `product` or `podcast` (you can use more than one, separated by a space)
    - `data-q`: words people might search for
    - `data-clip`: the path to the video, for example `assets/clips/my-video.mp4`
-   - `data-hero`: keep it to include the video in the home phone player, or delete it to leave it out
    - the thumbnail path, title, description, and the `Vertical` or `16:9` label
-4. Filters, search, the pop-up player and the home phone player pick it up automatically.
+4. Filters, search and the pop-up player pick it up automatically.
 
 New card width and height: the pop-up player chooses a tall or wide shape from the thumbnail's `width` and `height` attributes, so keep those matching the real thumbnail.
+
+## Change the hero background video
+
+The full-width video behind your name is `assets/clips/hero-ai-trio.mp4` (computers) and `assets/clips/hero-ai-mobile.mp4` (phones), with matching poster images in `assets/thumbs/`. Replace those files to change it, keeping the same names. Keep each under about 1 MB.
 
 ## Add a new category
 
@@ -35,7 +38,7 @@ Add a button in the `filters` group in `index.html` with a new `data-filter` val
 
 ## Notes
 
-- Videos in the home phone player and the pop-up player play from this site, so keep files small. Large files slow the page down and GitHub warns above 50 MB per file.
+- Videos in the pop-up player play from this site, so keep files small. Large files slow the page down and GitHub warns above 50 MB per file.
 - The "Send inquiry" form opens the visitor's email app with the message filled in. It does not send by itself.
 - The email and LinkedIn written in `index.html` are public once the site is online.
 - The brand name in the header (`@victory.mp4` with an AI badge) is in `index.html` near the top, if you want a separate name for the AI side.

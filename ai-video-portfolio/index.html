@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap">
 <link rel="stylesheet" href="styles.css">
 <title>AI Video Portfolio | Victory Idiake</title>
 <meta name="description" content="AI video portfolio of Victory Idiake: UGC-style ads, product showcases and podcast visuals, generated and finished into videos ready to post.">
@@ -27,35 +27,18 @@
 </header>
 
 <main id="top">
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <span class="status"><i></i>Taking on AI video projects: ads, launches, campaigns</span>
-        <h1>Ideas in. <span class="grad-text">Finished AI video</span> out.</h1>
-        <p class="lede">I plan, generate and finish AI video for brands and creators: UGC-style ads, product showcases and podcast visuals, delivered in the formats each platform asks for.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#work">Watch the work</a>
-          <a class="btn btn-ghost" href="#contact">Start a project</a>
-        </div>
-        <div class="chips-static" aria-label="Formats and types of work">
-          <span>9:16</span><span>16:9</span><span>UGC ads</span><span>Product spots</span><span>Podcast visuals</span>
-        </div>
-        <p class="byline"><b>Victory Idiake</b> · AI video producer · Lagos, remote worldwide</p>
-      </div>
-
-      <div class="phone-wrap">
-        <div class="phone" role="region" aria-roledescription="carousel" aria-label="AI videos playing one after another">
-          <div class="screen">
-            <video id="hv" muted playsinline preload="metadata" poster="assets/thumbs/07.jpg"></video>
-            <div class="shade"></div>
-            <button class="snd" id="hv-snd" type="button" aria-pressed="false" aria-label="Turn sound on">
-              <svg id="snd-off" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zM16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <svg id="snd-on" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" hidden><path d="M4 9v6h4l5 4V5L8 9H4zM16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-            <div class="meta"><small id="hv-kind">AI video</small><strong id="hv-title">AI UGC Video</strong></div>
-            <div class="dots" id="hv-dots" aria-label="Choose a video"></div>
-          </div>
-        </div>
+  <section class="hero hero-v">
+    <video class="hv-video" id="hv-video" autoplay muted loop playsinline preload="auto" poster="assets/thumbs/hero-ai-trio.jpg" aria-hidden="true" tabindex="-1"></video>
+    <div class="hv-shade" aria-hidden="true"></div>
+    <button class="hv-toggle" id="hv-toggle" type="button" aria-label="Pause background video"><svg id="hv-pause-ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><svg id="hv-play-ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" hidden><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+    <div class="wrap hv-content">
+      <span class="status"><i></i>Booking AI video projects this quarter: ads, launches, campaigns</span>
+      <p class="hero-kicker">AI video producer</p>
+      <h1 class="name">Victory Idiake</h1>
+      <p class="lede">UGC-style ads, product showcases and podcast visuals made with AI, planned, generated and finished into videos that are ready to post.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#work">See the work</a>
+        <a class="btn btn-ghost" href="#contact">Start a project</a>
       </div>
     </div>
   </section>
@@ -90,12 +73,12 @@
           data-cat   (ugc, product or podcast; more than one allowed, separated by a space)
           data-q     (words people might search for)
           data-clip  (path to the video in assets/clips/)
-          data-hero  (keep it to show the video in the home phone player; delete it to leave it out)
+           (keep it to show the video in the home phone player; delete it to leave it out)
           the thumbnail (assets/thumbs/), the title, the description and the "Vertical" / "16:9" label.
         Nothing else needs changing: the filters, search and the home phone player read these cards.
       -->
       <div class="grid" id="grid">
-        <article class="card" data-cat="ugc" data-hero data-q="ai ugc video ai-generated ugc-style video content on-screen captions brand ads social vertical creator" data-clip="assets/clips/ai-ugc-video.mp4">
+        <article class="card" data-cat="ugc" data-q="ai ugc video ai-generated ugc-style video content on-screen captions brand ads social vertical creator" data-clip="assets/clips/ai-ugc-video.mp4">
           <div class="thumb">
             <span class="tag tl">Vertical</span>
             <div class="frame"><img src="assets/thumbs/07.jpg" alt="Woman in a white blazer smiling at a laptop in front of an orange panel, with the caption Your happiest" width="366" height="650" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></div>
@@ -107,7 +90,7 @@
           </div>
         </article>
 
-        <article class="card" data-cat="ugc" data-hero data-q="ai ugc samsung vs iphone creator review comparison 16:9 landscape" data-clip="assets/clips/ai-ugc-samsung-vs-iphone.mp4">
+        <article class="card" data-cat="ugc" data-q="ai ugc samsung vs iphone creator review comparison 16:9 landscape" data-clip="assets/clips/ai-ugc-samsung-vs-iphone.mp4">
           <div class="thumb">
             <span class="tag tl">16:9</span>
             <div class="frame"><img src="assets/thumbs/08.jpg" alt="Woman in a white t-shirt standing in a cafe and looking at the camera" width="640" height="362" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></div>
@@ -119,7 +102,7 @@
           </div>
         </article>
 
-        <article class="card" data-cat="product" data-hero data-q="ai jewelry showcase product video gold rings necklace earrings cuff vertical ads advert" data-clip="assets/clips/ai-jewelry-showcase.mp4">
+        <article class="card" data-cat="product" data-q="ai jewelry showcase product video gold rings necklace earrings cuff vertical ads advert" data-clip="assets/clips/ai-jewelry-showcase.mp4">
           <div class="thumb">
             <span class="tag tl">Vertical</span>
             <div class="frame"><img src="assets/thumbs/09.jpg" alt="Woman between white curtains wearing gold rings, a necklace, earrings and a cuff bracelet" width="366" height="650" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></div>
@@ -131,7 +114,7 @@
           </div>
         </article>
 
-        <article class="card" data-cat="podcast" data-hero data-q="heart to heart ai podcast video host studio name tag vertical" data-clip="assets/clips/ai-podcast-heart-to-heart.mp4">
+        <article class="card" data-cat="podcast" data-q="heart to heart ai podcast video host studio name tag vertical" data-clip="assets/clips/ai-podcast-heart-to-heart.mp4">
           <div class="thumb">
             <span class="tag tl">Vertical</span>
             <div class="frame"><img src="assets/thumbs/11.jpg" alt="Host with headphones at a studio microphone, with a Heart to Heart Podcast name tag" width="366" height="650" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></div>
@@ -143,7 +126,7 @@
           </div>
         </article>
 
-        <article class="card" data-cat="podcast" data-hero data-q="ai podcast video the 99% quit here bold on-screen text captions high-rise apartment vertical" data-clip="assets/clips/ai-podcast-99-quit.mp4">
+        <article class="card" data-cat="podcast" data-q="ai podcast video the 99% quit here bold on-screen text captions high-rise apartment vertical" data-clip="assets/clips/ai-podcast-99-quit.mp4">
           <div class="thumb">
             <span class="tag tl">Vertical</span>
             <div class="frame"><img src="assets/thumbs/12.jpg" alt="Man at a laptop in a high-rise apartment, with the caption The 99% quit here" width="366" height="650" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></div>
@@ -155,7 +138,7 @@
           </div>
         </article>
 
-        <article class="card" data-cat="product" data-hero data-q="quirk vintage bag ad ai product video striped handbag boutique los angeles fashion vertical ads advert" data-clip="assets/clips/ai-quirk-vintage-bag-ad.mp4">
+        <article class="card" data-cat="product" data-q="quirk vintage bag ad ai product video striped handbag boutique los angeles fashion vertical ads advert" data-clip="assets/clips/ai-quirk-vintage-bag-ad.mp4">
           <div class="thumb">
             <span class="tag tl">Vertical</span>
             <div class="frame"><img src="assets/thumbs/13.jpg" alt="Woman winking over her shoulder while carrying a vintage striped handbag, with the caption Wear the story" width="366" height="650" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></div>
@@ -167,7 +150,7 @@
           </div>
         </article>
 
-        <article class="card" data-cat="product" data-hero data-q="kimberfire diamond ring ad ai product video jewelry jeweler engagement ring vertical ads advert" data-clip="assets/clips/ai-kimberfire-diamond-ring-ad.mp4">
+        <article class="card" data-cat="product" data-q="kimberfire diamond ring ad ai product video jewelry jeweler engagement ring vertical ads advert" data-clip="assets/clips/ai-kimberfire-diamond-ring-ad.mp4">
           <div class="thumb">
             <span class="tag tl">Vertical</span>
             <div class="frame"><img src="assets/thumbs/14.jpg" alt="Diamond solitaire ring on dark velvet, with the caption cut for forever" width="366" height="650" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></div>
@@ -179,7 +162,7 @@
           </div>
         </article>
 
-        <article class="card" data-cat="product" data-hero data-q="la fashion boutique ad ai product video red dress evening wear los angeles palm trees vertical ads advert" data-clip="assets/clips/ai-la-fashion-boutique-ad.mp4">
+        <article class="card" data-cat="product" data-q="la fashion boutique ad ai product video red dress evening wear los angeles palm trees vertical ads advert" data-clip="assets/clips/ai-la-fashion-boutique-ad.mp4">
           <div class="thumb">
             <span class="tag tl">Vertical</span>
             <div class="frame"><img src="assets/thumbs/15.jpg" alt="Three women in evening dresses standing in the doorway of a boutique" width="366" height="650" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></div>

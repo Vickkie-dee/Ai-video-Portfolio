@@ -110,73 +110,34 @@
     dlg.addEventListener('close', clearStage);
   }
 
-  /* Home phone player: plays the cards marked data-hero one after another (muted until the visitor turns sound on) */
-  var hv = document.getElementById('hv');
-  var dotsBox = document.getElementById('hv-dots');
-  var hvTitle = document.getElementById('hv-title');
-  var hvKind = document.getElementById('hv-kind');
-  var sndBtn = document.getElementById('hv-snd');
-  var sndOn = document.getElementById('snd-on');
-  var sndOff = document.getElementById('snd-off');
-  var list = [];
-  cards.forEach(function (card) {
-    if (!card.hasAttribute('data-hero') || !card.getAttribute('data-clip')) return;
-    var img = card.querySelector('.frame img');
-    list.push({
-      src: card.getAttribute('data-clip'),
-      title: card.querySelector('h3 a').textContent.trim(),
-      kind: card.querySelector('.kind') ? card.querySelector('.kind').textContent.trim() : 'AI video',
-      poster: img ? img.getAttribute('src') : ''
-    });
-  });
-  if (hv && list.length) {
-    var cur = 0, wantSound = false, dots = [];
-    list.forEach(function (item, i) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.setAttribute('aria-label', 'Play ' + item.title);
-      b.innerHTML = '<i></i>';
-      b.addEventListener('click', function () { go(i); });
-      dotsBox.appendChild(b);
-      dots.push(b);
-    });
-    function go(i) {
-      cur = (i + list.length) % list.length;
-      var item = list[cur];
-      hv.poster = item.poster;
-      hv.src = item.src;
-      hv.muted = !wantSound;
-      hvTitle.textContent = item.title;
-      hvKind.textContent = item.kind;
-      dots.forEach(function (d, k) {
-        d.classList.toggle('done', k < cur);
-        d.firstChild.style.width = k < cur ? '100%' : '0';
-      });
-      var p = hv.play();
-      if (p && p.catch) p.catch(function () {});
+  /* Hero background video: a wide version on computers, a vertical version on phones, with a pause button */
+  var hv = document.getElementById('hv-video');
+  var hvBtn = document.getElementById('hv-toggle');
+  if (hv) {
+    var mq = window.matchMedia('(max-width: 760px)');
+    var DESK = 'assets/clips/hero-ai-trio.mp4', MOB = 'assets/clips/hero-ai-mobile.mp4';
+    var DESK_P = 'assets/thumbs/hero-ai-trio.jpg', MOB_P = 'assets/thumbs/hero-ai-mobile.jpg';
+    var userPaused = false, current = '';
+    function pickSource() {
+      var want = mq.matches ? MOB : DESK;
+      if (want === current) return;
+      current = want;
+      hv.poster = mq.matches ? MOB_P : DESK_P;
+      hv.src = want;
+      if (!userPaused) { var p = hv.play(); if (p && p.catch) p.catch(function () {}); }
     }
-    hv.addEventListener('timeupdate', function () {
-      if (hv.duration) dots[cur].firstChild.style.width = Math.min(100, (hv.currentTime / hv.duration) * 100) + '%';
-    });
-    hv.addEventListener('ended', function () { go(cur + 1); });
-    sndBtn.addEventListener('click', function () {
-      wantSound = !wantSound;
-      hv.muted = !wantSound;
-      sndBtn.setAttribute('aria-pressed', wantSound ? 'true' : 'false');
-      sndBtn.setAttribute('aria-label', wantSound ? 'Turn sound off' : 'Turn sound on');
-      sndOn.hidden = !wantSound; sndOff.hidden = wantSound;
-      if (hv.paused) { var p = hv.play(); if (p && p.catch) p.catch(function () {}); }
-    });
-    /* Pause when the player is off screen to save data */
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (en.isIntersecting) { var p = hv.play(); if (p && p.catch) p.catch(function () {}); }
-          else hv.pause();
-        });
-      }, { threshold: 0.2 }).observe(hv);
+    pickSource();
+    if (mq.addEventListener) mq.addEventListener('change', pickSource); else if (mq.addListener) mq.addListener(pickSource);
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function setPaused(v) {
+      userPaused = v;
+      if (v) hv.pause(); else { var p = hv.play(); if (p && p.catch) p.catch(function () {}); }
+      document.getElementById('hv-pause-ic').hidden = v;
+      document.getElementById('hv-play-ic').hidden = !v;
+      hvBtn.setAttribute('aria-label', v ? 'Play background video' : 'Pause background video');
     }
-    go(0);
+    if (reduce) setPaused(true);
+    hvBtn.addEventListener('click', function () { setPaused(!userPaused); });
   }
 
   /* Brief form: opens the visitor's email app with the message filled in */
