@@ -15,6 +15,50 @@
     b.appendChild(img); b.appendChild(nm); li.appendChild(b); plist.appendChild(li);
   });
 
+  /* Services: build the cards from services.js */
+  var ICONS = {
+    phone: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+    diamond: '<path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l-1 6 4 12 4-12-1-6"/>',
+    bag: '<path d="M6 7h12l1 13H5z"/><path d="M9 7a3 3 0 016 0"/>',
+    mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',
+    film: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5l5 2.5-5 2.5z"/>',
+    book: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>',
+    spark: '<path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M19 17l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>'
+  };
+  var svcGrid = document.getElementById('svc-grid');
+  if (svcGrid) {
+    var thumbFor = {};
+    (window.VIDEOS || []).forEach(function (v) { thumbFor[v.clip] = v; });
+    (window.SERVICES || []).forEach(function (sv) {
+      var card = document.createElement('article'); card.className = 'svc';
+      var ic = document.createElement('span'); ic.className = 'svc-ic';
+      ic.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (ICONS[sv.icon] || ICONS.spark) + '</svg>';
+      var h3 = document.createElement('h3'); h3.textContent = sv.title;
+      var p = document.createElement('p'); p.textContent = sv.desc;
+      var ul = document.createElement('ul'); ul.className = 'svc-tags';
+      (sv.tags || []).forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+      var a = document.createElement('a');
+      var vid = sv.sample && thumbFor[sv.sample];
+      if (vid) {
+        a.className = 'svc-link'; a.href = '#work';
+        var im = document.createElement('img'); im.src = vid.thumb; im.alt = ''; im.width = 36; im.height = 36; im.loading = 'lazy';
+        a.appendChild(im);
+        a.appendChild(document.createTextNode('Watch an example '));
+        a.addEventListener('click', function (e) { e.preventDefault(); if (window.AIPlay) window.AIPlay(sv.sample); });
+      } else {
+        a.className = 'svc-link ask'; a.href = '#contact';
+        a.appendChild(document.createTextNode('Ask about this '));
+      }
+      var ar = document.createElement('span'); ar.className = 'arrow'; ar.setAttribute('aria-hidden', 'true'); ar.textContent = '→';
+      a.appendChild(ar);
+      card.appendChild(ic); card.appendChild(h3); card.appendChild(p); card.appendChild(ul); card.appendChild(a);
+      svcGrid.appendChild(card);
+    });
+    var inc = document.getElementById('svc-includes');
+    (window.SERVICE_INCLUDES || []).forEach(function (t) { var li = document.createElement('li'); li.textContent = t; inc.appendChild(li); });
+  }
+
   /* Work: featured player with a playlist. Videos play one after another; filters narrow the list. */
   var items = Array.prototype.slice.call(document.querySelectorAll('.pl-item'));
   var pv = document.getElementById('pl-video');
@@ -60,13 +104,17 @@
       }
       if (play && !userPaused) tryPlay();
     }
-    function applyFilter() {
+    function applyFilter(startClip) {
       shown = items.filter(function (it) {
         var ok = filter === 'all' || it.getAttribute('data-cat').split(' ').indexOf(filter) > -1;
         it.parentNode.hidden = !ok;
         return ok;
       });
-      if (shown.length) load(0, true);
+      if (shown.length) {
+        var s0 = 0;
+        if (startClip) shown.forEach(function (it, k) { if (it.getAttribute('data-clip') === startClip) s0 = k; });
+        load(s0, true);
+      }
       else { pv.removeAttribute('src'); pTitle.textContent = 'Nothing here yet'; pN.textContent = '00 / 00'; pKind.textContent = ''; }
     }
     chips.forEach(function (chip) {
@@ -108,6 +156,14 @@
         });
       }, { threshold: 0.25 }).observe(player);
     }
+    /* Lets the Services cards play one of the videos in this player */
+    window.AIPlay = function (clip) {
+      filter = 'all';
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-filter') === 'all' ? 'true' : 'false'); });
+      userPaused = false; icons();
+      applyFilter(clip);
+      player.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
     icons();
     applyFilter();
   }
