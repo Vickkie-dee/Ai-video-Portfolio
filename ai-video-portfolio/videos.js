@@ -14,6 +14,18 @@
 */
 window.VIDEOS = [
   {
+    clip: 'assets/clips/nadare-switch-brand-ad.mp4',
+    thumb: 'assets/thumbs/17.jpg',
+    title: 'Nadaré Switch: Brand Ad',
+    kind: 'Product & ads',
+    cat: 'product',
+    ar: 'vertical',
+    pos: 'center 12%',
+    alt: 'Close-up of an ear with a stack of earrings and the heading Build your stack',
+    desc: 'A 25-second brand ad for Nadaré\'s Switch earrings, showing how to build a stack, with product photos, feature callouts and music.',
+    q: 'nadare nadaré switch earrings jewelry stack build brand ad waterproof customizable motion graphics vertical ads advert'
+  },
+  {
     clip: 'assets/clips/felix-runner-product-promo.mp4',
     thumb: 'assets/thumbs/16.jpg',
     title: 'Felix Runner: Product Promo',
