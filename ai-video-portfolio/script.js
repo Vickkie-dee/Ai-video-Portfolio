@@ -1,21 +1,18 @@
 (function () {
-  var root = document.documentElement;
-
-  /* Theme toggle */
-  var themeBtn = document.getElementById('theme-btn');
-  function effectiveTheme() {
-    var t = root.getAttribute('data-theme');
-    if (t === 'light' || t === 'dark') return t;
-    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-  }
-  function labelTheme() { themeBtn.textContent = effectiveTheme() === 'dark' ? 'Light' : 'Dark'; }
-  try { var saved = localStorage.getItem('vi-ai-theme'); if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved); } catch (e) {}
-  labelTheme();
-  themeBtn.addEventListener('click', function () {
-    var next = effectiveTheme() === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('vi-ai-theme', next); } catch (e) {}
-    labelTheme();
+  /* Build the playlist from the shared list in videos.js */
+  var plist = document.getElementById('pl-list');
+  (window.VIDEOS || []).forEach(function (v) {
+    var li = document.createElement('li');
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'pl-item';
+    b.setAttribute('data-clip', v.clip); b.setAttribute('data-cat', v.cat);
+    b.setAttribute('data-title', v.title); b.setAttribute('data-kind', v.kind);
+    b.setAttribute('data-thumb', v.thumb); b.setAttribute('data-ar', v.ar);
+    var img = document.createElement('img');
+    img.src = v.thumb; img.alt = v.alt || v.title; img.width = 366; img.height = 650; img.loading = 'lazy';
+    if (v.pos) img.style.objectPosition = v.pos;
+    var nm = document.createElement('span'); nm.className = 'pl-name'; nm.textContent = v.title;
+    b.appendChild(img); b.appendChild(nm); li.appendChild(b); plist.appendChild(li);
   });
 
   /* Work: featured player with a playlist. Videos play one after another; filters narrow the list. */
@@ -50,7 +47,7 @@
       pv.muted = !wantSound;
       pBg.src = it.getAttribute('data-thumb');
       pTitle.textContent = it.getAttribute('data-title');
-      pKind.innerHTML = it.getAttribute('data-kind');
+      pKind.textContent = it.getAttribute('data-kind');
       pN.textContent = pad(cur + 1) + ' / ' + pad(shown.length);
       pProg.style.width = '0';
       items.forEach(function (x) { x.removeAttribute('aria-current'); });

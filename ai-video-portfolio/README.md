@@ -9,24 +9,22 @@ Standalone portfolio site for @victory.mp4 (AI video). Plain HTML, CSS and a lit
 
 ## Files
 
-- `index.html`: the whole site (hero, work, services, process, contact)
+- `index.html`: the home page (hero, the featured player and playlist, services, process, contact)
+- `portfolio.html`: the full portfolio page, with every video, search and filters
+- `videos.js`: the list of videos. Both pages read it, so this is the only place to add a video
 - `styles.css`: all styling, with a dark theme by default and a light theme toggle
-- `script.js`: hero background video, the featured player and playlist, filters, theme toggle and the contact form
+- `script.js`: home page: hero background video, the featured player and playlist, the contact form
+- `portfolio.js`: portfolio page: the grid, search, filters and the pop-up player
+- `common.js`: the light / dark theme button, used on every page
 - `assets/clips/`: the videos
 - `assets/thumbs/`: the video thumbnails
 
 ## Add a new video
 
 1. Compress the video (about 720p, a few MB) and put it in `assets/clips/`.
-2. Save a thumbnail image (JPG) in `assets/thumbs/`. A frame from the video works.
-3. In `index.html`, find the playlist (`<ul class="pl-list">`), copy one `<li>` block and change:
-   - `data-clip`: the path to the video, for example `assets/clips/my-video.mp4`
-   - `data-cat`: `ugc`, `product` or `podcast` (the filter buttons use this)
-   - `data-title`: the title shown on the player and in the list (also repeat it in the `<span class="pl-name">`)
-   - `data-kind`: the label shown next to "AI video"
-   - `data-thumb` and the `<img src>`: the thumbnail path
-   - `data-ar`: `vertical` or `wide`
-4. The playlist plays in the order it is written, so put the new video where you want it. The first item plays first.
+2. Save a thumbnail image (JPG, about 366 x 650 for a vertical video) in `assets/thumbs/`. A frame from the video works.
+3. Open `videos.js`, copy one block `{ ... }` and paste it where you want the video in the list. Change `clip`, `thumb`, `title`, `kind`, `cat` (`ugc`, `product` or `podcast`), `ar` (`vertical` or `wide`), `desc` and `q` (extra search words). The comment at the top of the file explains each one.
+4. Both pages update by themselves. The list order is the play order of the home player and the order of the portfolio grid, so the first item plays first.
 
 ## Change the hero background video
 
@@ -34,7 +32,7 @@ The full-width video behind your name is `assets/clips/hero-ai-trio.mp4` (comput
 
 ## Add a new category
 
-Add a button in the `filters` group in `index.html` with a new `data-filter` value, then use that value in `data-cat` on the cards.
+Add a button in the `filters` group in both `index.html` and `portfolio.html` with a new `data-filter` value, then use that value as `cat` in `videos.js`.
 
 ## Notes
 

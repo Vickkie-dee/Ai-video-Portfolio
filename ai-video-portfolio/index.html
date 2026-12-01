@@ -17,6 +17,7 @@
     <div class="bar-right">
       <nav class="nav-links" aria-label="Sections">
         <a href="#work">Work</a>
+        <a href="portfolio.html">Full portfolio</a>
         <a href="#services">Services</a>
         <a href="#process">Process</a>
         <a href="#contact">Contact</a>
@@ -84,28 +85,13 @@
           <div class="pl-bar" aria-hidden="true"><i id="pl-prog"></i></div>
         </div>
 
-        <!--
-          TO ADD A VIDEO: copy one <li> below and change
-            data-clip   path to the video in assets/clips/
-            data-cat    ugc, product or podcast (the filter buttons use this)
-            data-title  the title shown on the player and in the list
-            data-kind   the label shown next to "AI video"
-            data-thumb  the thumbnail in assets/thumbs/ (also repeat it in the img src)
-            data-ar     vertical or wide
-          The list is in play order, so the first item plays first. Put new videos where you want them.
-        -->
         <div class="pl-side">
-          <ul class="pl-list" id="pl-list">
-            <li><button class="pl-item" type="button" data-clip="assets/clips/ai-quirk-vintage-bag-ad.mp4" data-cat="product" data-title="Quirk: Vintage Bag Ad" data-kind="Product &amp; ads" data-thumb="assets/thumbs/13.jpg" data-ar="vertical"><img src="assets/thumbs/13.jpg" alt="Woman winking over her shoulder while carrying a vintage striped handbag" width="366" height="650" loading="lazy"><span class="pl-name">Quirk: Vintage Bag Ad</span></button></li>
-            <li><button class="pl-item" type="button" data-clip="assets/clips/ai-kimberfire-diamond-ring-ad.mp4" data-cat="product" data-title="Kimberfire: Diamond Ring Ad" data-kind="Product &amp; ads" data-thumb="assets/thumbs/14.jpg" data-ar="vertical"><img src="assets/thumbs/14.jpg" alt="Diamond solitaire ring on dark velvet" width="366" height="650" loading="lazy"><span class="pl-name">Kimberfire: Diamond Ring Ad</span></button></li>
-            <li><button class="pl-item" type="button" data-clip="assets/clips/ai-la-fashion-boutique-ad.mp4" data-cat="product" data-title="LA: Fashion Boutique Ad" data-kind="Product &amp; ads" data-thumb="assets/thumbs/15.jpg" data-ar="vertical"><img src="assets/thumbs/15.jpg" alt="Three women in evening dresses standing in the doorway of a boutique" width="366" height="650" loading="lazy"><span class="pl-name">LA: Fashion Boutique Ad</span></button></li>
-            <li><button class="pl-item" type="button" data-clip="assets/clips/ai-ugc-video.mp4" data-cat="ugc" data-title="AI UGC Video" data-kind="UGC" data-thumb="assets/thumbs/07.jpg" data-ar="vertical"><img src="assets/thumbs/07.jpg" alt="Woman in a white blazer smiling at a laptop in front of an orange panel" width="366" height="650" loading="lazy"><span class="pl-name">AI UGC Video</span></button></li>
-            <li><button class="pl-item" type="button" data-clip="assets/clips/ai-ugc-samsung-vs-iphone.mp4" data-cat="ugc" data-title="AI UGC: Samsung vs iPhone" data-kind="UGC" data-thumb="assets/thumbs/08.jpg" data-ar="wide"><img src="assets/thumbs/08.jpg" alt="Woman in a white t-shirt standing in a cafe" width="366" height="650" loading="lazy"><span class="pl-name">AI UGC: Samsung vs iPhone</span></button></li>
-            <li><button class="pl-item" type="button" data-clip="assets/clips/ai-jewelry-showcase.mp4" data-cat="product" data-title="AI Jewelry Showcase" data-kind="Product &amp; ads" data-thumb="assets/thumbs/09.jpg" data-ar="vertical"><img src="assets/thumbs/09.jpg" alt="Woman between white curtains wearing gold rings, a necklace, earrings and a cuff" width="366" height="650" loading="lazy"><span class="pl-name">AI Jewelry Showcase</span></button></li>
-            <li><button class="pl-item" type="button" data-clip="assets/clips/ai-podcast-heart-to-heart.mp4" data-cat="podcast" data-title="Heart to Heart: AI Podcast Video" data-kind="Podcast" data-thumb="assets/thumbs/11.jpg" data-ar="vertical"><img src="assets/thumbs/11.jpg" alt="Host with headphones at a studio microphone" width="366" height="650" loading="lazy"><span class="pl-name">Heart to Heart: AI Podcast Video</span></button></li>
-            <li><button class="pl-item" type="button" data-clip="assets/clips/ai-podcast-99-quit.mp4" data-cat="podcast" data-title="AI Podcast Video: The 99% Quit Here" data-kind="Podcast" data-thumb="assets/thumbs/12.jpg" data-ar="vertical"><img src="assets/thumbs/12.jpg" alt="Man at a laptop in a high-rise apartment" width="366" height="650" loading="lazy"><span class="pl-name">AI Podcast Video: The 99% Quit Here</span></button></li>
-          </ul>
+          <ul class="pl-list" id="pl-list"></ul>
         </div>
+      </div>
+      <div class="all-link">
+        <a class="btn btn-primary" href="portfolio.html">See the full portfolio <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <span class="all-note" id="all-note">Every video, with search and filters</span>
       </div>
     </div>
   </section>
@@ -228,6 +214,8 @@
 </footer>
 
 
+<script src="videos.js"></script>
+<script src="common.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
